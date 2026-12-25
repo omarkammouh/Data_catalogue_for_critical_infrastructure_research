@@ -1,5 +1,9 @@
 # Changelog
 
+## Repository updates after 1.1.0
+
+- Remove 29 records and the references to them in 27 other records. The repository now contains 68,641 records; the online dashboard still shows version 1.1.0.
+
 ## Website updates after 1.1.0
 
 - Enable anonymous Cloudflare statistics for visits, countries, devices and referral sites on the public catalogue. Local and offline copies do not report visits; browser privacy preferences are respected.
