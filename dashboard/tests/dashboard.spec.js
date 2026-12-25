@@ -656,6 +656,9 @@ test.describe("dashboard skeleton", () => {
         const dimensions = await rail.evaluate(el => ({ height: el.clientHeight, content: el.scrollHeight, viewport: innerHeight }));
         expect(dimensions.height).toBeLessThanOrEqual(dimensions.viewport);
         expect(dimensions.content).toBeGreaterThan(dimensions.height);
+        // Opening slides the panel in and then focuses its search box, which scrolls it to the top. Wait for both before scrolling.
+        await expect(page.locator("#filter-search")).toBeFocused();
+        await rail.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
         await page.mouse.move(size.width / 2, size.height / 2);
         await page.mouse.wheel(0, 10000);
         await expect.poll(() => rail.evaluate(el => el.scrollTop)).toBeGreaterThan(100);
